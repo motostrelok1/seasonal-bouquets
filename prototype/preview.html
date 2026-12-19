@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Seasonal Bouquets — проверка адаптивности</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e7e6e1;color:#354a38;font:15px/1.45 Arial,sans-serif}header{padding:16px 22px;background:#f5f1e8;border-bottom:1px solid #ded8cb;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}h1{font:normal 25px Georgia,serif;margin:0}a{color:#354a38;text-decoration:underline}fieldset{display:flex;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:0}legend{font-weight:bold;font-size:12px;margin-bottom:5px}label{cursor:pointer;display:flex;align-items:center;gap:5px;padding:8px 10px;background:#fffdf8;border:1px solid #ccc5b8;border-radius:6px;font-size:14px}input{accent-color:#354a38}.help{padding:12px 22px;margin:0;color:#546253;font-size:13px}.stage{padding:0 12px 24px;overflow:auto;display:flex;min-height:0}iframe{display:block;flex:none;width:390px;height:calc(100dvh - 160px);min-height:380px;border:1px solid #a0a297;border-radius:10px;background:#f5f1e8;margin:auto;box-shadow:0 12px 30px #0002}#measurement{font-weight:bold}header a:focus-visible,input:focus-visible{outline:2px solid #a64d34;outline-offset:3px}
+</style></head>
+<body><header><h1>Просмотр адаптивного макета</h1><fieldset><legend>Ширина окна в CSS-пикселях</legend><label><input name="viewport" type="radio" value="320">320</label><label><input name="viewport" type="radio" value="390" checked>390</label><label><input name="viewport" type="radio" value="414">414</label><label><input name="viewport" type="radio" value="768">768</label><label><input name="viewport" type="radio" value="1024">1024</label><label><input name="viewport" type="radio" value="1280">1280</label></fieldset><a href="./">Открыть обычный макет</a></header>
+<p class="help">Выберите ширину и прокручивайте макет внутри рамки. Это имитация ширины браузера, не конкретной модели телефона. <span id="measurement" aria-live="polite">Загрузка…</span></p>
+<div class="stage"><iframe id="screen" src="./index.html" title="Интерактивный макет Seasonal Bouquets"></iframe></div>
+<script>
+const screen=document.getElementById('screen'),measurement=document.getElementById('measurement');
+function measure(){try{const doc=screen.contentDocument;if(!doc||!doc.documentElement)return;const root=doc.documentElement,w=root.clientWidth,s=root.scrollWidth;measurement.textContent='Область: '+w+' px. '+(s>w+1?'Горизонтальное переполнение: '+(s-w)+' px.':'Горизонтального переполнения нет.');}catch{measurement.textContent='Измерение недоступно.'}}
+document.querySelectorAll('[name=viewport]').forEach(el=>el.addEventListener('change',()=>{screen.style.width=el.value+'px';requestAnimationFrame(measure)}));screen.addEventListener('load',measure);window.addEventListener('resize',measure);
+</script></body></html>

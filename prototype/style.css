@@ -13,3 +13,10 @@
 .p9{background-image:url('assets/ref-09.jpg');}
 .p10{background-image:url('assets/ref-10.jpg');}
 .p11{background-image:url('assets/ref-11.jpg');}
+/* Invalid quantity must not present a seemingly valid estimate. */
+.btn:disabled{cursor:not-allowed;opacity:.55;transform:none}.control input[aria-invalid=true]{border-color:var(--terra);outline-color:var(--terra)}
+/* Avoid narrow-column truncation in cards and compact form controls. */
+.product-body,.business-card>div+div,.control,.section-head>div,.hero-text{min-width:0}.control select{min-width:0}.product-name h3{overflow-wrap:anywhere}.line>span{min-width:0;overflow-wrap:anywhere}.line>strong{flex-shrink:0}
+@media(max-width:460px){.product{grid-template-columns:1fr}.product .photo{aspect-ratio:1/1;min-height:0;height:auto}.business-grid{grid-template-columns:1fr}.control-grid{grid-template-columns:1fr}.actions .btn{width:100%}.footer{grid-template-columns:1fr}.footer>div:first-child{grid-column:auto}.header .brand{font-size:19px}.header .small{padding:8px 10px}}
+
+.secondary:hover{color:#71331f}.gift-panel .eyebrow{color:#853d29}
