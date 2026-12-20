@@ -1,9 +1,9 @@
 {
   "name": "seasonal-bouquets-mvp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "Local-only synthetic pricing API for Seasonal Bouquets",
+  "description": "Local-only synthetic pricing and order API for Seasonal Bouquets",
   "engines": {"node": ">=24"},
   "scripts": {
     "start": "node src/main.js",

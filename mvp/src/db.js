@@ -2,6 +2,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { readFileSync } from 'node:fs';
 
 const VERSION = 'demo-1';
+const TEST_APP_ID = 1396854093;
 
 export function createDemoDb() {
   const db = new DatabaseSync(':memory:');
@@ -13,6 +14,30 @@ export function createDemoDb() {
     db.close();
     throw e;
   }
+}
+
+// A dedicated test database only. Reject unrelated schemas and unknown versions.
+export function createTestOrderDb(filename = ':memory:') {
+  const db = new DatabaseSync(filename);
+  try {
+    db.exec('PRAGMA foreign_keys = ON; PRAGMA busy_timeout = 3000');
+    const app=db.prepare('PRAGMA application_id').get().application_id;
+    const version=db.prepare('PRAGMA user_version').get().user_version;
+    const count=db.prepare("SELECT count(*) AS n FROM sqlite_schema WHERE name NOT LIKE 'sqlite_%'").get().n;
+    if(app===0 && version===0 && count===0) {
+      db.exec(readFileSync(new URL('../migrations/001_catalog.sql',import.meta.url),'utf8'));
+      // Both steps are applied to new files. If migration 002 fails, do not use
+      // the incomplete database; recreate the dedicated synthetic file.
+      db.exec(readFileSync(new URL('../migrations/002_orders.sql',import.meta.url),'utf8'));
+    } else if(app!==TEST_APP_ID || version!==2) {
+      throw new Error('Not a supported Seasonal Bouquets demo order database');
+    }
+    getCatalog(db);
+    // Fail early if the order schema is incomplete.
+    for(const table of ['test_locations','orders','order_items','order_events'])
+      db.prepare('SELECT 1 FROM '+table+' LIMIT 1').get();
+    return db;
+  } catch(e) {db.close();throw e;}
 }
 
 export function getCatalog(db) {
@@ -37,3 +62,4 @@ export function getCatalog(db) {
     quantityRange:{min:1,max:20}, trialRentalDays:14
   };
 }
+
